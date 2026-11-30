@@ -1,0 +1,39 @@
+---
+import Seite from "../layouts/Seite.astro";
+import Platzhalter from "../components/Platzhalter.astro";
+import { musik } from "../einstellungen.js";
+import { Content } from "../texte/musik.md";
+
+const plattformen = [
+  { name: "Spotify", url: musik.spotify },
+  { name: "SoundCloud", url: musik.soundcloud },
+  { name: "Bandcamp", url: musik.bandcamp },
+];
+---
+<Seite titel="Musik">
+  <section class="abschnitt">
+    <div class="rahmen">
+      <h1>{musik.projektname}</h1>
+      <div class="text"><Content /></div>
+
+      <h2>Reinhören</h2>
+      {musik.bandcampAlbumId
+        ? <iframe
+            class="einbettung"
+            style="height: 470px"
+            title="Bandcamp-Player"
+            loading="lazy"
+            src={`https://bandcamp.com/EmbeddedPlayer/album=${musik.bandcampAlbumId}/size=large/bgcol=ffffff/linkcol=2563eb/tracklist=false/transparent=true/`}
+          ></iframe>
+        : <Platzhalter>Hier erscheint der Bandcamp-Player, sobald du in <code>src/einstellungen.js</code> deine Album-Nummer (bandcampAlbumId) einträgst.</Platzhalter>}
+
+      <div class="knopf-reihe">
+        {plattformen.map((p) =>
+          p.url
+            ? <a class="knopf zweit" href={p.url} target="_blank" rel="noopener">{p.name}</a>
+            : <span class="knopf zweit" aria-disabled="true" title="Link fehlt noch">{p.name}</span>
+        )}
+      </div>
+    </div>
+  </section>
+</Seite>

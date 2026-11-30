@@ -1,0 +1,14 @@
+---
+import Seite from "../layouts/Seite.astro";
+import Platzhalter from "../components/Platzhalter.astro";
+import { Content } from "../texte/ueber-mich.md";
+---
+<Seite titel="Über mich">
+  <section class="abschnitt">
+    <div class="rahmen">
+      <h1>Über mich</h1>
+      <Platzhalter>Portraitfoto von dir.</Platzhalter>
+      <div class="text"><Content /></div>
+    </div>
+  </section>
+</Seite>

@@ -1,0 +1,38 @@
+---
+import Seite from "../layouts/Seite.astro";
+import { plugins } from "../einstellungen.js";
+import { link } from "../link.js";
+import { Content } from "../texte/plugins.md";
+
+const shopAktiv = plugins.some((p) => p.kaufLink);
+---
+<Seite titel="VST3-Plugins">
+  <section class="abschnitt">
+    <div class="rahmen">
+      <h1>VST3-Plugins</h1>
+      <div class="text"><Content /></div>
+
+      <div class="raster" style="margin: 2rem 0">
+        {plugins.map((p) => (
+          <article class="karte">
+            {p.bild
+              ? <img src={link(`/bilder/${p.bild}`)} alt={p.name} loading="lazy" />
+              : <div class="bild-platz">Produktbild folgt</div>}
+            <div class="karte-inhalt">
+              <h3>{p.name}</h3>
+              <p class="leise">{p.formate}</p>
+              <p>{p.kurztext}</p>
+              <p><strong>{p.preis}</strong></p>
+              {p.kaufLink
+                ? <a class="knopf lemonsqueezy-button" href={p.kaufLink}>Kaufen</a>
+                : <span class="knopf" aria-disabled="true">Bald erhältlich</span>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Lemon Squeezy: öffnet den Bezahlvorgang direkt auf der Seite */}
+  {shopAktiv && <script is:inline src="https://assets.lemonsqueezy.com/lemon.js" defer></script>}
+</Seite>

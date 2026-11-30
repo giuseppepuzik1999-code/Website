@@ -1,0 +1,84 @@
+---
+// Das Anfrageformular auf der Seite "Buchung".
+// Wohin die Anfragen geschickt werden, stellst du in src/einstellungen.js ein (formular.adresse).
+import { formular, person } from "../einstellungen.js";
+import { link } from "../link.js";
+
+const ziel = formular.adresse || `mailto:${person.email}?subject=Buchungsanfrage`;
+const perMail = !formular.adresse;
+
+// Auswahl-Listen – hier kannst du Einträge ergänzen oder löschen.
+const veranstaltungsarten = ["Konzert", "Festival", "Firmenevent", "Messe", "Theater", "Hochzeit / Privatfeier", "Sonstiges"];
+const technik = ["Ton", "Licht", "Bühne", "Video / Projektion", "Rigging", "Auf- & Abbau", "Eigenes Equipment benötigt"];
+---
+<form class="formular" action={ziel} method="POST" enctype={perMail ? "text/plain" : undefined}>
+  <div class="zwei">
+    <div>
+      <label for="name">Name *</label>
+      <input id="name" name="Name" required autocomplete="name" />
+    </div>
+    <div>
+      <label for="email">E-Mail *</label>
+      <input id="email" name="E-Mail" type="email" required autocomplete="email" />
+    </div>
+  </div>
+
+  <div class="zwei">
+    <div>
+      <label for="telefon">Telefon</label>
+      <input id="telefon" name="Telefon" type="tel" autocomplete="tel" />
+    </div>
+    <div>
+      <label for="datum">Datum der Veranstaltung *</label>
+      <input id="datum" name="Datum" type="date" required />
+    </div>
+  </div>
+
+  <div class="zwei">
+    <div>
+      <label for="art">Art der Veranstaltung *</label>
+      <select id="art" name="Veranstaltungsart" required>
+        <option value="">Bitte wählen</option>
+        {veranstaltungsarten.map((a) => <option>{a}</option>)}
+      </select>
+    </div>
+    <div>
+      <label for="ort">Ort</label>
+      <input id="ort" name="Ort" />
+    </div>
+  </div>
+
+  <div>
+    <label for="gaeste">Ungefähre Anzahl Gäste</label>
+    <input id="gaeste" name="Gäste" type="number" min="0" inputmode="numeric" />
+  </div>
+
+  <fieldset>
+    <legend>Welche Technik wird gebraucht?</legend>
+    <div class="auswahl">
+      {technik.map((t) => (
+        <label><input type="checkbox" name="Technik" value={t} /> {t}</label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div>
+    <label for="nachricht">Weitere Infos zur Veranstaltung</label>
+    <textarea id="nachricht" name="Nachricht" rows="6"></textarea>
+  </div>
+
+  <div class="zustimmung">
+    <label>
+      <input type="checkbox" name="Datenschutz" value="akzeptiert" required />
+      <span>Ich habe die <a href={link("/datenschutz/")}>Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. *</span>
+    </label>
+  </div>
+
+  {/* Schutz vor Spam-Robotern (bleibt unsichtbar) */}
+  {!perMail && <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />}
+
+  <div>
+    <button class="knopf" type="submit">Anfrage senden</button>
+    <p class="leise" style="font-size: 0.9rem">* Pflichtfelder</p>
+  </div>
+</form>

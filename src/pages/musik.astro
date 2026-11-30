@@ -10,7 +10,7 @@ const plattformen = [
   { name: "Bandcamp", url: musik.bandcamp },
 ];
 ---
-<Seite titel="Musik">
+<Seite titel="Musik" bereich="musik">
   <section class="abschnitt">
     <div class="rahmen">
       <h1>{musik.projektname}</h1>
@@ -23,7 +23,7 @@ const plattformen = [
             style="height: 470px"
             title="Bandcamp-Player"
             loading="lazy"
-            src={`https://bandcamp.com/EmbeddedPlayer/album=${musik.bandcampAlbumId}/size=large/bgcol=ffffff/linkcol=2563eb/tracklist=false/transparent=true/`}
+            src={`https://bandcamp.com/EmbeddedPlayer/album=${musik.bandcampAlbumId}/size=large/bgcol=333333/linkcol=ff2d95/tracklist=false/transparent=true/`}
           ></iframe>
         : <Platzhalter>Hier erscheint der Bandcamp-Player, sobald du in <code>src/einstellungen.js</code> deine Album-Nummer (bandcampAlbumId) einträgst.</Platzhalter>}
 

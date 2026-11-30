@@ -13,7 +13,7 @@ Gebaut mit [Astro](https://astro.build): aus einfachen Textdateien wird eine sch
 | Musik-Links und Bandcamp-Player | `src/einstellungen.js` → `musik` |
 | Plugins, Preise, Lemon-Squeezy-Kauflinks | `src/einstellungen.js` → `plugins` |
 | Wohin das Anfrageformular schickt | `src/einstellungen.js` → `formular` |
-| Farben und Schriften | `src/styles/design.css` (erster Block) |
+| Farben (auch die Akzentfarbe pro Bereich) und Schriften | `src/styles/design.css` (erster Block) |
 | Bilder | Ordner `public/bilder/` |
 | Menüpunkte | `src/layouts/Seite.astro` → `menue` |
 

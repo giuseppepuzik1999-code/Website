@@ -3,15 +3,23 @@
    Wenn du das Aussehen ändern willst, reicht es meistens,
    nur die Werte in diesem ersten Block anzupassen.
    ============================================================ */
+/* ---------- Grundfarben (dunkles Design) ---------- */
 :root {
-  /* Farben */
-  --farbe-hintergrund: #ffffff;
-  --farbe-flaeche: #f4f4f5;      /* Karten, Kästen */
-  --farbe-text: #18181b;
-  --farbe-text-leise: #52525b;   /* Nebeninfos, Datum usw. */
-  --farbe-linie: #e4e4e7;
-  --farbe-akzent: #2563eb;       /* Knöpfe und Links */
-  --farbe-akzent-text: #ffffff;  /* Schrift auf Knöpfen */
+  --farbe-hintergrund: #0b0b0f;
+  --farbe-flaeche: #16161d;      /* Karten, Kästen */
+  --farbe-text: #f4f4f5;
+  --farbe-text-leise: #a1a1aa;   /* Nebeninfos, Datum usw. */
+  --farbe-linie: #2a2a33;
+  --farbe-akzent-text: #0b0b0f;  /* Schrift auf farbigen Knöpfen */
+
+  /* ---------- Akzentfarbe pro Bereich ----------
+     Jeder Bereich der Website hat seine eigene Leuchtfarbe.
+     Einfach den Farbcode ändern (z. B. mit einem Farbwähler
+     wie https://htmlcolorcodes.com herausfinden). */
+  --akzent-technik: #22d3ee;     /* Veranstaltungstechnik: Start, Über mich, Projekte, Buchung, Kontakt */
+  --akzent-musik: #ff2d95;       /* Musikprojekt */
+  --akzent-plugins: #a3e635;     /* VST3-Plugins */
+  --akzent-allgemein: #f4f4f5;   /* Impressum, Datenschutz */
 
   /* Schriften – Systemschriften, es werden keine Schriften von
      fremden Servern geladen (gut für den Datenschutz). */
@@ -22,21 +30,16 @@
   --breite-inhalt: 68rem;
   --breite-text: 42rem;
   --rundung: 0.5rem;
+
+  /* Standard-Akzent (wird je Bereich unten überschrieben) */
+  --farbe-akzent: var(--akzent-technik);
 }
 
-/* Dunkler Modus (wenn das Gerät auf "dunkel" eingestellt ist).
-   Wenn du das nicht willst, diesen Block einfach löschen. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --farbe-hintergrund: #0f0f11;
-    --farbe-flaeche: #1c1c20;
-    --farbe-text: #f4f4f5;
-    --farbe-text-leise: #a1a1aa;
-    --farbe-linie: #2e2e33;
-    --farbe-akzent: #60a5fa;
-    --farbe-akzent-text: #0f0f11;
-  }
-}
+/* Welcher Bereich welche Akzentfarbe benutzt */
+.bereich-technik  { --farbe-akzent: var(--akzent-technik); }
+.bereich-musik    { --farbe-akzent: var(--akzent-musik); }
+.bereich-plugins  { --farbe-akzent: var(--akzent-plugins); }
+.bereich-allgemein { --farbe-akzent: var(--akzent-allgemein); }
 
 /* ============================================================
    Ab hier: Aufbau der Seiten. Muss normalerweise nicht
@@ -44,7 +47,7 @@
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
 
 body {
   margin: 0;
@@ -62,6 +65,7 @@ main { flex: 1; }
 
 h1, h2, h3 { font-family: var(--schrift-titel); line-height: 1.2; }
 h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
+h1::after { content: ""; display: block; width: 3rem; height: 4px; margin-top: 0.75rem; border-radius: 2px; background: var(--farbe-akzent); box-shadow: 0 0 16px var(--farbe-akzent); }
 h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
 h3 { font-size: 1.15rem; margin: 0 0 0.25rem; }
 
@@ -80,6 +84,7 @@ img { max-width: 100%; height: auto; display: block; }
   gap: 1rem; min-height: 4rem;
 }
 .logo { font-weight: 700; text-decoration: none; color: var(--farbe-text); }
+.logo::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--farbe-akzent); margin-right: 0.5em; box-shadow: 0 0 12px var(--farbe-akzent); }
 .menu-knopf {
   display: none; background: none; border: 1px solid var(--farbe-linie);
   border-radius: var(--rundung); padding: 0.4rem 0.75rem;
@@ -88,6 +93,7 @@ img { max-width: 100%; height: auto; display: block; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .menu a { color: var(--farbe-text); text-decoration: none; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--farbe-akzent); }
+.menu a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--farbe-akzent); }
 
 @media (max-width: 52rem) {
   .menu-knopf { display: block; }
@@ -115,6 +121,7 @@ img { max-width: 100%; height: auto; display: block; }
 /* Karten-Raster */
 .raster { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
 .karte {
+  border-top: 3px solid var(--farbe-akzent);
   background: var(--farbe-flaeche); border-radius: var(--rundung);
   overflow: hidden; display: flex; flex-direction: column;
 }
@@ -129,7 +136,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* Platzhalter-Kasten: zeigt dir, wo noch etwas fehlt */
 .platzhalter {
-  border: 2px dashed #d97706; background: rgba(217, 119, 6, 0.08);
+  border: 2px dashed #f59e0b; background: rgba(245, 158, 11, 0.1);
   border-radius: var(--rundung); padding: 1rem 1.25rem; color: var(--farbe-text);
 }
 
@@ -137,6 +144,7 @@ img { max-width: 100%; height: auto; display: block; }
 .formular { display: grid; gap: 1.1rem; max-width: var(--breite-text); }
 .formular label { font-weight: 600; display: block; margin-bottom: 0.3rem; }
 .formular .zwei { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.formular input:focus, .formular select:focus, .formular textarea:focus { outline: 2px solid var(--farbe-akzent); outline-offset: 1px; }
 .formular input, .formular select, .formular textarea {
   width: 100%; font: inherit; padding: 0.6rem 0.75rem; color: var(--farbe-text);
   background: var(--farbe-hintergrund); border: 1px solid var(--farbe-linie);

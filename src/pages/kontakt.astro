@@ -1,0 +1,31 @@
+---
+import Seite from "../layouts/Seite.astro";
+import { person, profile } from "../einstellungen.js";
+import { link } from "../link.js";
+import { Content } from "../texte/kontakt.md";
+
+const profilListe = [
+  { name: "Instagram", url: profile.instagram },
+  { name: "LinkedIn", url: profile.linkedin },
+  { name: "YouTube", url: profile.youtube },
+].filter((p) => p.url);
+---
+<Seite titel="Kontakt">
+  <section class="abschnitt">
+    <div class="rahmen">
+      <h1>Kontakt</h1>
+      <div class="text"><Content /></div>
+
+      <h2>So erreichst du mich</h2>
+      <p>E-Mail: <a href={`mailto:${person.email}`}>{person.email}</a></p>
+      {person.telefon && <p>Telefon: <a href={`tel:${person.telefon.replace(/\s/g, "")}`}>{person.telefon}</a></p>}
+      {profilListe.length > 0 && (
+        <p>{profilListe.map((p, i) => <>{i > 0 && " · "}<a href={p.url}>{p.name}</a></>)}</p>
+      )}
+
+      <div class="knopf-reihe">
+        <a class="knopf" href={link("/buchung/")}>Zur Buchungsanfrage</a>
+      </div>
+    </div>
+  </section>
+</Seite>

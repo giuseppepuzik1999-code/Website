@@ -1,0 +1,78 @@
+---
+// Rahmen für jede Seite: Kopfzeile mit Menü, Inhalt, Fußzeile.
+import "../styles/design.css";
+import { person } from "../einstellungen.js";
+import { link } from "../link.js";
+
+// "bereich" bestimmt die Akzentfarbe: technik, musik, plugins oder allgemein
+const { titel, bereich = "technik", beschreibung = `${person.name} – ${person.beruf}` } = Astro.props;
+
+// Das Hauptmenü. Reihenfolge hier = Reihenfolge auf der Seite.
+const menue = [
+  { name: "Start", pfad: "/", bereich: "technik" },
+  { name: "Über mich", pfad: "/ueber-mich/", bereich: "technik" },
+  { name: "Projekte", pfad: "/projekte/", bereich: "technik" },
+  { name: "Buchung", pfad: "/buchung/", bereich: "technik" },
+  { name: "Musik", pfad: "/musik/", bereich: "musik" },
+  { name: "Plugins", pfad: "/plugins/", bereich: "plugins" },
+  { name: "Kontakt", pfad: "/kontakt/", bereich: "technik" },
+];
+
+const aktuell = Astro.url.pathname.replace(/\/?$/, "/");
+const seitentitel = titel ? `${titel} | ${person.name}` : `${person.name} – ${person.beruf}`;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seitentitel}</title>
+    <meta name="description" content={beschreibung} />
+    <meta name="theme-color" content="#0b0b0f" />
+    <link rel="icon" href={link("/favicon.svg")} type="image/svg+xml" />
+  </head>
+  <body class={`bereich-${bereich}`}>
+    <header class="kopf">
+      <div class="rahmen">
+        <a class="logo" href={link("/")}>{person.name}</a>
+        <button class="menu-knopf" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+        <nav class="menu" id="menu" aria-label="Hauptmenü">
+          <ul>
+            {menue.map((eintrag) => (
+              <li class={`bereich-${eintrag.bereich}`}>
+                <a href={link(eintrag.pfad)} aria-current={aktuell === link(eintrag.pfad) ? "page" : undefined}>
+                  {eintrag.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="fuss">
+      <div class="rahmen">
+        <span class="leise">© {new Date().getFullYear()} {person.name}</span>
+        <span>
+          <a href={link("/impressum/")}>Impressum</a>
+          &nbsp;·&nbsp;
+          <a href={link("/datenschutz/")}>Datenschutz</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      // Menü auf dem Handy auf- und zuklappen
+      const knopf = document.querySelector(".menu-knopf");
+      const menu = document.querySelector(".menu");
+      knopf?.addEventListener("click", () => {
+        const offen = menu?.classList.toggle("offen");
+        knopf.setAttribute("aria-expanded", String(Boolean(offen)));
+      });
+    </script>
+  </body>
+</html>

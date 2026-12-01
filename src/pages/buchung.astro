@@ -1,0 +1,20 @@
+---
+import Seite from "../layouts/Seite.astro";
+import Anfrageformular from "../components/Anfrageformular.astro";
+import { Content } from "../texte/buchung.md";
+
+// Später auf Online-Kalender (z. B. Cal.com) umstellen?
+// Dann die Zeile <Anfrageformular /> unten ersetzen durch:
+// <iframe src="https://cal.com/DEIN-NAME" style="width:100%;height:700px;border:0"></iframe>
+---
+<Seite titel="Buchung & Anfrage">
+  <section class="abschnitt">
+    <div class="rahmen">
+      <h1>Buchung & Anfrage</h1>
+      <div class="text"><Content /></div>
+      <div style="margin-top: 2rem">
+        <Anfrageformular />
+      </div>
+    </div>
+  </section>
+</Seite>

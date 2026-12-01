@@ -1,0 +1,160 @@
+/* ============================================================
+   DESIGN – alle Farben, Schriften und Abstände an einer Stelle.
+   Wenn du das Aussehen ändern willst, reicht es meistens,
+   nur die Werte in diesem ersten Block anzupassen.
+   ============================================================ */
+/* ---------- Grundfarben (dunkles Design) ---------- */
+:root {
+  --farbe-hintergrund: #0b0b0f;
+  --farbe-flaeche: #16161d;      /* Karten, Kästen */
+  --farbe-text: #f4f4f5;
+  --farbe-text-leise: #a1a1aa;   /* Nebeninfos, Datum usw. */
+  --farbe-linie: #2a2a33;
+  --farbe-akzent-text: #0b0b0f;  /* Schrift auf farbigen Knöpfen */
+
+  /* ---------- Akzentfarbe pro Bereich ----------
+     Jeder Bereich der Website hat seine eigene Leuchtfarbe.
+     Einfach den Farbcode ändern (z. B. mit einem Farbwähler
+     wie https://htmlcolorcodes.com herausfinden). */
+  --akzent-technik: #22d3ee;     /* Veranstaltungstechnik: Start, Über mich, Projekte, Buchung, Kontakt */
+  --akzent-musik: #ff2d95;       /* Musikprojekt */
+  --akzent-plugins: #a3e635;     /* VST3-Plugins */
+  --akzent-allgemein: #f4f4f5;   /* Impressum, Datenschutz */
+
+  /* Schriften – Systemschriften, es werden keine Schriften von
+     fremden Servern geladen (gut für den Datenschutz). */
+  --schrift-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --schrift-titel: var(--schrift-text);
+
+  /* Größen */
+  --breite-inhalt: 68rem;
+  --breite-text: 42rem;
+  --rundung: 0.5rem;
+
+  /* Standard-Akzent (wird je Bereich unten überschrieben) */
+  --farbe-akzent: var(--akzent-technik);
+}
+
+/* Welcher Bereich welche Akzentfarbe benutzt */
+.bereich-technik  { --farbe-akzent: var(--akzent-technik); }
+.bereich-musik    { --farbe-akzent: var(--akzent-musik); }
+.bereich-plugins  { --farbe-akzent: var(--akzent-plugins); }
+.bereich-allgemein { --farbe-akzent: var(--akzent-allgemein); }
+
+/* ============================================================
+   Ab hier: Aufbau der Seiten. Muss normalerweise nicht
+   geändert werden.
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--farbe-hintergrund);
+  color: var(--farbe-text);
+  font-family: var(--schrift-text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main { flex: 1; }
+
+h1, h2, h3 { font-family: var(--schrift-titel); line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
+h1::after { content: ""; display: block; width: 3rem; height: 4px; margin-top: 0.75rem; border-radius: 2px; background: var(--farbe-akzent); box-shadow: 0 0 16px var(--farbe-akzent); }
+h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.15rem; margin: 0 0 0.25rem; }
+
+a { color: var(--farbe-akzent); }
+img { max-width: 100%; height: auto; display: block; }
+
+.rahmen { max-width: var(--breite-inhalt); margin: 0 auto; padding: 0 1rem; }
+.abschnitt { padding: 3rem 0; }
+.text { max-width: var(--breite-text); }
+.leise { color: var(--farbe-text-leise); }
+
+/* Kopfzeile & Menü */
+.kopf { border-bottom: 1px solid var(--farbe-linie); }
+.kopf .rahmen {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 4rem;
+}
+.logo { font-weight: 700; text-decoration: none; color: var(--farbe-text); }
+.logo::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--farbe-akzent); margin-right: 0.5em; box-shadow: 0 0 12px var(--farbe-akzent); }
+.menu-knopf {
+  display: none; background: none; border: 1px solid var(--farbe-linie);
+  border-radius: var(--rundung); padding: 0.4rem 0.75rem;
+  color: var(--farbe-text); font: inherit; cursor: pointer;
+}
+.menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.menu a { color: var(--farbe-text); text-decoration: none; }
+.menu a:hover, .menu a[aria-current="page"] { color: var(--farbe-akzent); }
+.menu a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--farbe-akzent); }
+
+@media (max-width: 52rem) {
+  .menu-knopf { display: block; }
+  .menu { display: none; width: 100%; padding-bottom: 1rem; }
+  .menu.offen { display: block; }
+  .menu ul { flex-direction: column; gap: 0.5rem; }
+  .kopf .rahmen { flex-wrap: wrap; }
+}
+
+/* Fußzeile */
+.fuss { border-top: 1px solid var(--farbe-linie); padding: 2rem 0; font-size: 0.9rem; }
+.fuss .rahmen { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
+.fuss a { color: var(--farbe-text-leise); }
+
+/* Knöpfe */
+.knopf {
+  display: inline-block; background: var(--farbe-akzent); color: var(--farbe-akzent-text);
+  padding: 0.7rem 1.3rem; border-radius: var(--rundung); text-decoration: none;
+  font-weight: 600; border: 0; font: inherit; font-weight: 600; cursor: pointer;
+}
+.knopf.zweit { background: transparent; color: var(--farbe-text); border: 1px solid var(--farbe-linie); }
+.knopf[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.knopf-reihe { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+/* Karten-Raster */
+.raster { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.karte {
+  border-top: 3px solid var(--farbe-akzent);
+  background: var(--farbe-flaeche); border-radius: var(--rundung);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.karte-inhalt { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.karte-inhalt p { margin: 0; }
+.karte .knopf { margin-top: auto; align-self: flex-start; }
+.bild-platz {
+  aspect-ratio: 16 / 10; background: var(--farbe-linie); color: var(--farbe-text-leise);
+  display: grid; place-items: center; font-size: 0.9rem;
+}
+.karte img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+
+/* Platzhalter-Kasten: zeigt dir, wo noch etwas fehlt */
+.platzhalter {
+  border: 2px dashed #f59e0b; background: rgba(245, 158, 11, 0.1);
+  border-radius: var(--rundung); padding: 1rem 1.25rem; color: var(--farbe-text);
+}
+
+/* Formular */
+.formular { display: grid; gap: 1.1rem; max-width: var(--breite-text); }
+.formular label { font-weight: 600; display: block; margin-bottom: 0.3rem; }
+.formular .zwei { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.formular input:focus, .formular select:focus, .formular textarea:focus { outline: 2px solid var(--farbe-akzent); outline-offset: 1px; }
+.formular input, .formular select, .formular textarea {
+  width: 100%; font: inherit; padding: 0.6rem 0.75rem; color: var(--farbe-text);
+  background: var(--farbe-hintergrund); border: 1px solid var(--farbe-linie);
+  border-radius: var(--rundung);
+}
+.formular fieldset { border: 1px solid var(--farbe-linie); border-radius: var(--rundung); padding: 1rem; margin: 0; }
+.formular legend { font-weight: 600; padding: 0 0.3rem; }
+.auswahl { display: grid; gap: 0.4rem; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.auswahl label, .zustimmung label { font-weight: 400; display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; }
+.auswahl input, .zustimmung input { width: auto; margin-top: 0.35rem; }
+
+/* Eingebettete Player (Bandcamp usw.) */
+.einbettung { width: 100%; max-width: 30rem; border: 0; border-radius: var(--rundung); }

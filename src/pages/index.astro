@@ -1,0 +1,28 @@
+---
+import Seite from "../layouts/Seite.astro";
+import Platzhalter from "../components/Platzhalter.astro";
+import { person } from "../einstellungen.js";
+import { link } from "../link.js";
+import { Content as Begruessung } from "../texte/start.md";
+import { Content as Leistungen } from "../texte/start-leistungen.md";
+---
+<Seite>
+  <section class="abschnitt">
+    <div class="rahmen">
+      <p class="leise">{person.beruf} · {person.ort}</p>
+      <h1>{person.name}</h1>
+      <div class="text"><Begruessung /></div>
+      <div class="knopf-reihe">
+        <a class="knopf" href={link("/buchung/")}>Anfrage stellen</a>
+        <a class="knopf zweit" href={link("/projekte/")}>Projekte ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="rahmen">
+      <Platzhalter>Großes Foto von dir oder einem Event. Bild in <code>public/bilder</code> legen.</Platzhalter>
+      <div class="text"><Leistungen /></div>
+    </div>
+  </section>
+</Seite>

@@ -1,0 +1,13 @@
+---
+import Seite from "../layouts/Seite.astro";
+import { link } from "../link.js";
+---
+<Seite titel="Seite nicht gefunden" bereich="allgemein">
+  <section class="abschnitt">
+    <div class="rahmen">
+      <h1>Seite nicht gefunden</h1>
+      <p>Diese Seite gibt es leider nicht.</p>
+      <a class="knopf" href={link("/")}>Zur Startseite</a>
+    </div>
+  </section>
+</Seite>

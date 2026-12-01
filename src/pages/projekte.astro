@@ -1,0 +1,29 @@
+---
+import Seite from "../layouts/Seite.astro";
+import { projekte } from "../einstellungen.js";
+import { link } from "../link.js";
+import { Content } from "../texte/projekte.md";
+---
+<Seite titel="Projekte & Referenzen">
+  <section class="abschnitt">
+    <div class="rahmen">
+      <h1>Projekte & Referenzen</h1>
+      <div class="text"><Content /></div>
+
+      <div class="raster" style="margin-top: 2rem">
+        {projekte.map((p) => (
+          <article class="karte">
+            {p.bild
+              ? <img src={link(`/bilder/${p.bild}`)} alt={p.titel} loading="lazy" />
+              : <div class="bild-platz">Bild folgt</div>}
+            <div class="karte-inhalt">
+              <p class="leise">{p.datum} · {p.art}</p>
+              <h3>{p.titel}</h3>
+              <p>{p.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Seite>

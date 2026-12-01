@@ -28,7 +28,7 @@ Nach ca. 1–2 Minuten ist die Änderung online.
 
 1. Auf GitHub im Repository: **Settings → Pages**.
 2. Bei **Source** „GitHub Actions“ auswählen.
-3. Fertig. Die Website ist dann unter `https://giuseppepuzik1999-code.github.io/website/` erreichbar.
+3. Fertig. Die Website ist dann unter `https://giuseppepuzik1999-code.github.io/Website/` erreichbar.
 
 Eigene Domain später: in `astro.config.mjs` die Adresse eintragen (Anleitung steht dort).
 
@@ -41,7 +41,7 @@ npm install
 npm run dev
 ```
 
-Dann im Browser `http://localhost:4321/website/` öffnen. Änderungen erscheinen sofort.
+Dann im Browser `http://localhost:4321/Website/` öffnen. Änderungen erscheinen sofort.
 
 ## Später auf Online-Kalender umstellen
 
